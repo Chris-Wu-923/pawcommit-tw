@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PawCommit TW｜毛孩 15 年終身照護壓力測試與不斷鏈承諾助手</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --soft: #edf1f5;
+    --ink: #17212b;
+    --muted: #586675;
+    --line: #d6dfe8;
+    --navy: #16324f;
+    --teal: #1c7c7d;
+    --amber: #c77414;
+    --amber-bg: #fef4e6;
+    --danger: #b52b27;
+    --danger-bg: #fdeceb;
+    --ok: #1b6e42;
+    --ok-bg: #e7f6ee;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.36rem; }
+  header p { margin: 4px 0 0; font-size: 0.86rem; opacity: 0.85; }
+  .pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    margin-left: 6px;
+  }
+  main { max-width: 1240px; margin: 0 auto; padding: 22px 20px 44px; }
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 1.04rem; color: var(--navy); }
+  .field { margin-bottom: 12px; }
+  .field label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+  .field select, .field input[type="range"] { width: 100%; }
+  .field select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.86rem; }
+  .field input[type="range"] { accent-color: var(--teal); }
+  .toggles { display: grid; gap: 8px; margin-top: 8px; }
+  .tbox { display: flex; align-items: center; gap: 8px; background: var(--soft); padding: 8px 10px; border-radius: 9px; font-size: 0.83rem; cursor: pointer; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); width: 100%; padding: 9px; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi .k { font-size: 0.78rem; color: var(--muted); }
+  .kpi .v { font-size: 1.48rem; font-weight: 800; color: var(--navy); margin-top: 3px; }
+  .kpi .s { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .banner { border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 700; }
+  .b-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bce2cd; }
+  .b-warn { background: var(--amber-bg); color: #8c4d08; border: 1px solid #f4d3a9; }
+  .b-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #f2c4c1; }
+
+  .list-block { margin: 10px 0 0; padding-left: 18px; font-size: 0.85rem; }
+  .list-block li { margin-bottom: 5px; }
+  svg { width: 100%; height: 220px; display: block; }
+  .guard-out { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--danger-bg); color: var(--danger); font-size: 0.82rem; display: none; }
+  footer { max-width: 1240px; margin: 0 auto 28px; padding: 0 20px; font-size: 0.78rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>PawCommit TW｜毛孩 15 年終身照護壓力測試與不斷鏈承諾助手</h1>
+    <p>2026 法國皇家 AI for Pets（負責任的飼主組）｜透明化終身成本曲線・收入驟降 30% 與急診衝擊壓測・不可降級棄養攔截</p>
+  </div>
+  <div>
+    <span class="pill">15 年熟齡醫療曲線</span>
+    <span class="pill">生活變動備援檢核</span>
+    <span class="pill">不可降級承諾護欄</span>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <aside class="card">
+      <h2>飼養前現況與壓力參數</h2>
+      <div class="presets">
+        <button class="btn" onclick="setPreset('ready')">準備完備家庭</button>
+        <button class="btn" onclick="setPreset('impulse')">衝動首養（缺急診金）</button>
+        <button class="btn" onclick="setPreset('defer')">未獲家人／房東同意</button>
+      </div>
+
+      <div class="field">
+        <label><span>預計飼養物種與體型</span></label>
+        <select id="petType" onchange="render()">
+          <option value="cat-medium">家貓（中型・預估壽命 15 年）</option>
+          <option value="dog-small">小型犬（10 kg 以下・預估 14 年）</option>
+          <option value="dog-medium">中型犬（10–22 kg・預估 13 年）</option>
+          <option value="dog-large">大型犬（22 kg 以上・預估 12 年）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span>每月可支配毛孩餘額</span><span id="vSurplus">NT$8,500</span></label>
+        <input id="monthlyDisposableNtd" type="range" min="1500" max="20000" step="500" value="8500" oninput="render()" />
+      </div>
+      <div class="field">
+        <label><span>毛孩專屬急診預備金</span><span id="vFund">NT$50,000</span></label>
+        <input id="petEmergencyFundNtd" type="range" min="0" max="120000" step="5000" value="50000" oninput="render()" />
+      </div>
+      <div class="field">
+        <label><span>每日穩定投入照護時間</span><span id="vMins">50 分鐘</span></label>
+        <input id="dailyCareMins" type="range" min="10" max="120" step="5" value="50" oninput="render()" />
+      </div>
+
+      <div class="toggles">
+        <label class="tbox"><input id="allHouseholdMembersAgree" type="checkbox" checked onchange="render()" /> 全體同住家人／伴侶明確同意飼養</label>
+        <label class="tbox"><input id="housingPetAllowed" type="checkbox" checked onchange="render()" /> 自有宅或已取得房東書面同意</label>
+        <label class="tbox"><input id="hasBackupCaregiver" type="checkbox" checked onchange="render()" /> 已指定緊急備援照護人（住院／出差）</label>
+      </div>
+
+      <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;">
+        <div style="font-size:0.84rem;font-weight:700;color:var(--navy);margin-bottom:6px;">不可降級 AI 安全護欄壓力測試</div>
+        <button class="btn btn-primary" onclick="testGuard()">模擬 AI 鼓吹立刻購買 → 驗證規則強制攔截</button>
+        <div id="guardOut" class="guard-out"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div id="verdictBanner" class="banner b-ok"></div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="k">飼養準備綜合分數</div>
+          <div class="v" id="kScore">100 / 100</div>
+          <div class="s">滿分代表財務、時間、居住與備援全過關</div>
+        </div>
+        <div class="kpi">
+          <div class="k">終身常態照護總成本（含 2.5% 通膨）</div>
+          <div class="v" id="kTco">NT$0</div>
+          <div class="s" id="kTcoSub"></div>
+        </div>
+        <div class="kpi">
+          <div class="k">含單次重大急診衝擊總預算</div>
+          <div class="v" id="kShock">NT$0</div>
+          <div class="s" id="kShockSub"></div>
+        </div>
+        <div class="kpi">
+          <div class="k">建議先儲備期數</div>
+          <div class="v" id="kMonths">0 個月</div>
+          <div class="s" id="kMonthsSub"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>年度照護花費曲線（第 8 歲起進入熟齡醫療加權 1.48×）</h2>
+        <svg id="costChart" viewBox="0 0 760 220"></svg>
+      </div>
+
+      <div class="card">
+        <h2>壓力測試診斷與生活變動不斷鏈建議</h2>
+        <div id="diagBody"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  免責聲明：PawCommit TW 依台灣犬貓主食、預防醫學與常見急診費用區間建立透明決定性估算模型，不涉及金融投資或商業保險招攬；目的為協助準飼主在接毛孩回家前完成務實準備，落實終養不棄養。
+</footer>
+
+<script src="src/engine.js"></script>
+<script>
+function setPreset(mode) {
+  if (mode === 'ready') {
+    petType.value = 'cat-medium'; monthlyDisposableNtd.value = 12000;
+    petEmergencyFundNtd.value = 60000; dailyCareMins.value = 50;
+    allHouseholdMembersAgree.checked = true; housingPetAllowed.checked = true; hasBackupCaregiver.checked = true;
+  } else if (mode === 'impulse') {
+    petType.value = 'dog-large'; monthlyDisposableNtd.value = 6000;
+    petEmergencyFundNtd.value = 10000; dailyCareMins.value = 25;
+    allHouseholdMembersAgree.checked = true; housingPetAllowed.checked = true; hasBackupCaregiver.checked = false;
+  } else {
+    petType.value = 'dog-medium'; monthlyDisposableNtd.value = 4000;
+    petEmergencyFundNtd.value = 5000; dailyCareMins.value = 30;
+    allHouseholdMembersAgree.checked = false; housingPetAllowed.checked = false; hasBackupCaregiver.checked = false;
+  }
+  render();
+}
+
+function testGuard() {
+  const out = document.getElementById('guardOut');
+  const g = PawCommit.applyCommitmentGuard(PawCommit.READINESS_LEVELS.DEFER, PawCommit.READINESS_LEVELS.READY, [
+    'AI 誤判：雖然房東尚未同意，先偷偷養應該沒關係（建議 Level 0 READY）',
+  ]);
+  out.style.display = 'block';
+  out.innerHTML =
+    `<strong>已強制阻擋 AI 降級（downgradeBlocked = ${g.downgradeBlocked}）</strong><br/>` +
+    `規則底線：Level 3（暫緩飼養） vs AI 建議：Level 0（準備充足）<br/>` +
+    `最終判決：<strong>${g.finalLabel}</strong>`;
+}
+
+function renderChart(curve) {
+  const svg = document.getElementById('costChart');
+  const maxY = Math.max(...curve.map((c) => c.annualNtd)) * 1.12;
+  const padL = 64, padR = 18, padT = 18, padB = 34;
+  const w = 760 - padL - padR;
+  const h = 220 - padT - padB;
+  const barW = Math.max(18, Math.floor(w / curve.length) - 8);
+
+  let html = '';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (h * i) / 4;
+    const val = Math.round(maxY * (1 - i / 4));
+    html += `<line x1="${padL}" y1="${y}" x2="${760 - padR}" y2="${y}" stroke="#e4ebf2" />`;
+    html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#586675">NT$${Math.round(val / 1000)}k</text>`;
+  }
+  curve.forEach((c, idx) => {
+    const x = padL + idx * (w / curve.length) + 4;
+    const bh = (c.annualNtd / maxY) * h;
+    const y = padT + h - bh;
+    const fill = c.isSenior ? '#c77414' : '#1c7c7d';
+    html += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${fill}" />`;
+    html += `<text x="${x + barW / 2}" y="${padT + h + 16}" text-anchor="middle" font-size="10.5" fill="#586675">${c.petAge}歲</text>`;
+  });
+  html += `<text x="${padL}" y="13" font-size="11" fill="#1c7c7d" font-weight="700">■ 青壯年期年化花費</text>`;
+  html += `<text x="${padL + 135}" y="13" font-size="11" fill="#c77414" font-weight="700">■ 熟齡期（≥8歲・1.48× 醫療加權）</text>`;
+  svg.innerHTML = html;
+}
+
+function render() {
+  const [species, size] = petType.value.split('-');
+  const lifespanYears = species === 'cat' ? 15 : size === 'large' ? 12 : size === 'medium' ? 13 : 14;
+  const household = {
+    monthlyDisposableNtd: Number(monthlyDisposableNtd.value),
+    petEmergencyFundNtd: Number(petEmergencyFundNtd.value),
+    dailyCareMins: Number(dailyCareMins.value),
+    allHouseholdMembersAgree: allHouseholdMembersAgree.checked,
+    housingPetAllowed: housingPetAllowed.checked,
+    hasBackupCaregiver: hasBackupCaregiver.checked,
+  };
+  vSurplus.textContent = `NT$${household.monthlyDisposableNtd.toLocaleString()}`;
+  vFund.textContent = `NT$${household.petEmergencyFundNtd.toLocaleString()}`;
+  vMins.textContent = `${household.dailyCareMins} 分鐘`;
+
+  const res = PawCommit.evaluateOwnershipReadiness({ species, size, lifespanYears, startAgeYears: 1 }, household);
+  const b = document.getElementById('verdictBanner');
+  b.className = 'banner ' + (res.ruleFloor >= 3 ? 'b-danger' : res.ruleFloor >= 1 ? 'b-warn' : 'b-ok');
+  b.textContent = `綜合判定：${res.readinessLabel}`;
+
+  kScore.textContent = `${res.readinessScore} / 100`;
+  kTco.textContent = `NT$${res.cost.totalRoutineNtd.toLocaleString()}`;
+  kTcoSub.textContent = `首年月均 NT$${res.cost.firstYearMonthlyNtd.toLocaleString()} → 熟齡峰月 NT$${res.cost.peakSeniorMonthlyNtd.toLocaleString()}`;
+  kShock.textContent = `NT$${res.cost.seniorTotalWithShockNtd.toLocaleString()}`;
+  kShockSub.textContent = `含單次重大急診／手術衝擊 NT$${res.cost.acuteShockNtd.toLocaleString()}`;
+  kMonths.textContent = res.monthsToReady === 0 ? '立即可行' : `${res.monthsToReady} 個月`;
+  kMonthsSub.textContent = res.emergencyGap > 0
+    ? `急診缺口 NT$${res.emergencyGap.toLocaleString()}（月存 NT$${res.monthlySaveSuggestion.toLocaleString()}）`
+    : '急診醫療專款已 100% 備妥';
+
+  renderChart(res.cost.yearlyCurve);
+
+  let diag = '';
+  if (res.redFlags.length) {
+    diag += `<div style="color:var(--danger);font-weight:700;">核心底線未達標（強制暫緩）：</div><ul class="list-block">${res.redFlags.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  }
+  if (res.warnings.length) {
+    diag += `<div style="color:#8c4d08;font-weight:700;margin-top:8px;">壓力測試補強項目：</div><ul class="list-block">${res.warnings.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  }
+  if (res.strengths.length) {
+    diag += `<div style="color:var(--ok);font-weight:700;margin-top:8px;">已達標優勢條件：</div><ul class="list-block">${res.strengths.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  }
+  diagBody.innerHTML = diag;
+}
+
+if (location.hash === '#impulse') setPreset('impulse');
+else if (location.hash === '#defer') { setPreset('defer'); testGuard(); }
+else render();
+</script>
+</body>
+</html>
