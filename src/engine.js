@@ -3,7 +3,7 @@
  * 2026 法國皇家 AI for Pets（主題四：負責任的飼主 Responsible Pet Ownership）
  *
  * 決定性財務／時間／居住風險計算 + 緊急醫療衝擊測試 + 不可降級風險攔截護欄。
- * 不做投資或保險銷售推薦，僅提供飼養前透明化成本與備援檢核，從源頭降低棄養率。
+ * 不做投資或保險銷售推薦，僅提供飼養前透明化成本與備援檢核。
  */
 'use strict';
 
@@ -16,8 +16,8 @@ const READINESS_LEVELS = Object.freeze({
 
 const READINESS_LABELS = Object.freeze({
   0: '準備充足（可進入負責任領養／飼養流程）',
-  1: '建議先補強儲備（3–6 個月準備期）',
-  2: '高棄養風險（須先解決時間／預算／居住缺口）',
+  1: '建議先補強準備',
+  2: '條件待確認（須先解決時間／預算／居住缺口）',
   3: '暫緩飼養（核心底線未達標，建議先採雲端助養或志工體驗）',
 });
 
@@ -100,11 +100,11 @@ function evaluateOwnershipReadiness(profile, household) {
   const warnings = [];
   const strengths = [];
 
-  // 底線 1：同住家人／室友未達共識（台灣棄養前三大主因）
+  // 底線 1：同住家人／室友未達共識
   if (!familyConsensus) {
     ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.DEFER);
     score -= 40;
-    redFlags.push('同住家人／伴侶尚未完全同意飼養：未獲共識極易在初期磨合衝突時被迫送養或棄養。');
+    redFlags.push('同住家人／伴侶尚未完全同意飼養：請先確認照護分工。');
   } else {
     strengths.push('全體同住成員已建立飼養共識');
   }
@@ -113,9 +113,9 @@ function evaluateOwnershipReadiness(profile, household) {
   if (!stableHousing) {
     ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.DEFER);
     score -= 40;
-    redFlags.push('現居租屋／社區未取得可飼養許可：搬遷受阻為台灣棄養高風險來源。');
+    redFlags.push('現居租屋／社區未取得可飼養許可：請先確認租約與社區規定。');
   } else {
-    strengths.push('居住空間具備合法且穩定的飼養資格');
+    strengths.push('依填答，住處允許飼養');
   }
 
   // 底線 3：月可支配餘額低於首年月花費
@@ -132,10 +132,10 @@ function evaluateOwnershipReadiness(profile, household) {
       ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.PREPARE);
       score -= 14;
       warnings.push(
-        `若遭遇收入減少 ${Math.round(incomeDropShockPct * 100)}%（剩 NT$${stressedSurplus.toLocaleString()}/月），熟齡期月費（NT$${cost.peakSeniorMonthlyNtd.toLocaleString()}）將產生壓力，建議提早專戶提撥。`
+        `假設可用餘額減少 ${Math.round(incomeDropShockPct * 100)}%（剩 NT$${stressedSurplus.toLocaleString()}/月），熟齡期月費（NT$${cost.peakSeniorMonthlyNtd.toLocaleString()}）將產生壓力，建議提早專戶提撥。`
       );
     } else {
-      strengths.push('即使收入減少 30%，仍能完整負擔至熟齡期醫療與主食開銷');
+      strengths.push('示範可用餘額減少 30% 後仍高於或等於試算月費');
     }
   }
 
@@ -150,9 +150,9 @@ function evaluateOwnershipReadiness(profile, household) {
   } else if (shockCoverage < 1.0) {
     ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.PREPARE);
     score -= 10;
-    warnings.push(`急診預備金已達 ${Math.round(shockCoverage * 100)}%，距離完全覆蓋單次急診尚差 NT$${(cost.acuteShockNtd - emergencyFund).toLocaleString()}。`);
+    warnings.push(`急診預備金已達 ${Math.round(shockCoverage * 100)}%，距離單次急診假設目標尚差 NT$${(cost.acuteShockNtd - emergencyFund).toLocaleString()}。`);
   } else {
-    strengths.push(`緊急醫療預備金 NT$${emergencyFund.toLocaleString()} 已 100% 覆蓋突發急診風險`);
+    strengths.push(`緊急醫療預備金 NT$${emergencyFund.toLocaleString()} 達到本示範的單次急診預備金目標，實際費用可能更高`);
   }
 
   // 每日時間投入底線
@@ -160,18 +160,18 @@ function evaluateOwnershipReadiness(profile, household) {
   if (dailyCareMins < minMins) {
     ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.HIGH_RISK);
     score -= 18;
-    warnings.push(`每日可投入照護時間 ${dailyCareMins} 分鐘低於建議底線 ${minMins} 分鐘（餵食、清砂／散步、環境觀察）。`);
+    warnings.push(`每日可投入照護時間 ${dailyCareMins} 分鐘低於示範門檻 ${minMins} 分鐘（餵食、清砂／散步、環境觀察）。`);
   } else {
-    strengths.push(`每日投入 ${dailyCareMins} 分鐘足以維持穩定互動與健康觀察`);
+    strengths.push(`每日投入 ${dailyCareMins} 分鐘，達到本示範的時間門檻`);
   }
 
   // 生活變動備援人檢核（生病住院、出差、留學、服役等不斷鏈機制）
   if (!hasBackupCaregiver) {
     ruleFloor = Math.max(ruleFloor, READINESS_LEVELS.PREPARE);
     score -= 12;
-    warnings.push('尚未指定緊急備援照護人（親友／合格安親寄宿），遇突發住院或出差時將出現照護斷鏈。');
+    warnings.push('尚未指定緊急備援照護人（親友／合格安親寄宿），遇突發住院或出差時須另安排代班。');
   } else {
-    strengths.push('已指定緊急備援照護人，降低人生變動斷鏈風險');
+    strengths.push('已指定緊急備援照護人，請確認可支援時段');
   }
 
   score = Math.max(0, Math.min(100, Math.round(score)));

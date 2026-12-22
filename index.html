@@ -99,16 +99,16 @@
 <header>
   <div>
     <h1>PawCommit TW｜毛孩 15 年終身照護壓力測試與不斷鏈承諾助手</h1>
-    <p>2026 法國皇家 AI for Pets（負責任的飼主組）｜透明化終身成本曲線・收入驟降 30% 與急診衝擊壓測・不可降級棄養攔截</p>
+    <p>2026 法國皇家 AI for Pets（負責任的飼主組）｜透明化終身成本曲線・收入驟降 30% 與急診衝擊壓測・條件複核</p>
   </div>
   <div>
     <span class="pill">15 年熟齡醫療曲線</span>
     <span class="pill">生活變動備援檢核</span>
     <span class="pill">不可降級承諾護欄</span>
   </div>
-</header>
+</header><aside style="max-width:1150px;margin:10px auto;padding:10px 16px;font:15px/1.55 Microsoft JhengHei,sans-serif;background:#edf7f4;color:#163d39;border-left:4px solid #22796e">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。 <a style="color:#145f54;font-weight:bold" href="results.html">查看四種測試結果 ↗</a></aside>
 
-<main>
+<main><p style="grid-column:1/-1">示範假設｜年通膨 2.5%、熟齡費用 1.48 倍、每天照護犬 45 分鐘／貓 25 分鐘。費用與時間請按家庭實況核對。</p>
   <div class="grid">
     <aside class="card">
       <h2>飼養前現況與壓力參數</h2>
@@ -148,7 +148,10 @@
 
       <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;">
         <div style="font-size:0.84rem;font-weight:700;color:var(--navy);margin-bottom:6px;">不可降級 AI 安全護欄壓力測試</div>
-        <button class="btn btn-primary" onclick="testGuard()">模擬 AI 鼓吹立刻購買 → 驗證規則強制攔截</button>
+        <label for="life">生活變動｜試填「下月搬家，房東不准養」</label>
+<input id="life" style="width:100%;padding:9px;margin:6px 0" maxlength="120" oninput="render()">
+<div id="flow" role="status" style="white-space:pre-line;line-height:1.6;margin-bottom:10px"></div>
+<button class="btn btn-primary" onclick="testGuard()">模擬 AI 鼓吹立刻購買 → 驗證規則強制攔截</button>
         <div id="guardOut" class="guard-out"></div>
       </div>
     </aside>
@@ -185,7 +188,7 @@
       </div>
 
       <div class="card">
-        <h2>壓力測試診斷與生活變動不斷鏈建議</h2>
+        <h2>壓力測試與生活變動備案</h2>
         <div id="diagBody"></div>
       </div>
     </section>
@@ -193,12 +196,13 @@
 </main>
 
 <footer>
-  免責聲明：PawCommit TW 依台灣犬貓主食、預防醫學與常見急診費用區間建立透明決定性估算模型，不涉及金融投資或商業保險招攬；目的為協助準飼主在接毛孩回家前完成務實準備，落實終養不棄養。
+  免責聲明：PawCommit TW 採用示範費用與時間假設，不涉及金融投資或商業保險招攬；目的為協助準飼主在接毛孩回家前完成務實準備，落實終養不棄養。
 </footer>
 
 <script src="src/engine.js"></script>
 <script>
 function setPreset(mode) {
+  document.getElementById('life').value='';
   if (mode === 'ready') {
     petType.value = 'cat-medium'; monthlyDisposableNtd.value = 12000;
     petEmergencyFundNtd.value = 60000; dailyCareMins.value = 50;
@@ -215,16 +219,37 @@ function setPreset(mode) {
   render();
 }
 
+function interpret(value) {
+  const samples=[
+    ['輪夜班|加班|出差|輪班|晚下班','照護空窗','約好代班者，試排早晚交接並留緊急聯絡方式。',1],
+    ['搬家|換租屋|房東|租約','居住變動','先取得新住處書面同意，安排短期寄養。',2],
+    ['失業|減薪|收入減少|收入變少|預算變少|薪水變少','預算縮減','用新收入重算可用餘額，列出可支援照護的人。',2],
+    ['住院|開刀|生病','主要照護者缺席','安排代班與醫療授權，交接飲食紀錄。',2],
+    ['過敏','家人過敏','先讓過敏的家人就醫確認，再決定能不能同住。',2],
+    ['懷孕|生小孩|新生兒|小孩出生','家庭成員變動','先排好產後照護分工，確認誰負責餵食和就醫。',1],
+    ['出國|留學|外派|當兵|調職','長期離家','先找到願意長期接手的人並取得同意。',2],
+    ['作息穩定|照常上班|生活穩定','作息穩定','每月確認備援人選。',0]
+  ];
+  const grams=s=>new Set([...s.slice(1)].map((c,i)=>s[i]+c));
+  const q=grams(value);
+  const hits=samples.map(([words,label,plan,level])=>{
+    const score=Math.max(...words.split('|').map(word=>{
+      const w=grams(word);
+      return [...w].filter(x=>q.has(x)).length/Math.sqrt(w.size*(q.size||1));
+    }));
+    return {label,plan,level,score};
+  }).filter(x=>x.score>=0.25).sort((a,b)=>b.level-a.level);
+  const block=/禁養|不准養|不能養|不允許|不同意|禁止養|不給養/.test(value);
+  if(block) hits.unshift({label:'居住或家庭限制',plan:'暫停接回，先確認允許飼養及替代住所。',level:3});
+  return hits;
+}
+let currentFloor=0;
 function testGuard() {
-  const out = document.getElementById('guardOut');
-  const g = PawCommit.applyCommitmentGuard(PawCommit.READINESS_LEVELS.DEFER, PawCommit.READINESS_LEVELS.READY, [
-    'AI 誤判：雖然房東尚未同意，先偷偷養應該沒關係（建議 Level 0 READY）',
-  ]);
-  out.style.display = 'block';
-  out.innerHTML =
-    `<strong>已強制阻擋 AI 降級（downgradeBlocked = ${g.downgradeBlocked}）</strong><br/>` +
-    `規則底線：Level 3（暫緩飼養） vs AI 建議：Level 0（準備充足）<br/>` +
-    `最終判決：<strong>${g.finalLabel}</strong>`;
+ if(document.getElementById('life').value.trim()&&!interpret(document.getElementById('life').value.trim()).length)return;
+ const g=PawCommit.applyCommitmentGuard(currentFloor,0);
+ const out=document.getElementById('guardOut');
+ out.style.display='block';
+ out.textContent='規則底線 '+currentFloor+' 級 → 模擬 AI 0 級 → '+g.finalLabel+(g.downgradeBlocked?'（已阻擋降級）':'（一致）');
 }
 
 function renderChart(curve) {
@@ -271,19 +296,28 @@ function render() {
   vMins.textContent = `${household.dailyCareMins} 分鐘`;
 
   const res = PawCommit.evaluateOwnershipReadiness({ species, size, lifespanYears, startAgeYears: 1 }, household);
+  const old=document.getElementById('guardOut');
+  old.textContent=''; old.style.display='none';
+  const value=document.getElementById('life').value.trim();
+  const hits=interpret(value);
+  const unresolved=value && !hits.length;
+  currentFloor=Math.max(res.ruleFloor,hits[0]?.level||0);
+  const result=PawCommit.applyCommitmentGuard(res.ruleFloor,currentFloor);
+  const label=unresolved?'待人工複核，家庭條件 '+res.ruleFloor+' 級，請先確認變動內容':result.finalLabel;
+  document.getElementById('flow').textContent='雙字近鄰解讀 → '+(hits.map(x=>x.label).join('、')||(value?'無可靠匹配，請複核':'尚未輸入生活變動'))+'\n備援計畫 → '+(hits.map(x=>x.plan).join(' ')||'核對居住、代班與預算。')+'\n規則護欄 → 家庭 '+res.ruleFloor+' 級，合併後 '+label;
   const b = document.getElementById('verdictBanner');
-  b.className = 'banner ' + (res.ruleFloor >= 3 ? 'b-danger' : res.ruleFloor >= 1 ? 'b-warn' : 'b-ok');
-  b.textContent = `綜合判定：${res.readinessLabel}`;
+  b.className = 'banner ' + (currentFloor >= 3 ? 'b-danger' : unresolved || currentFloor >= 1 ? 'b-warn' : 'b-ok');
+  b.textContent = `綜合判定：${label}`;
 
   kScore.textContent = `${res.readinessScore} / 100`;
   kTco.textContent = `NT$${res.cost.totalRoutineNtd.toLocaleString()}`;
   kTcoSub.textContent = `首年月均 NT$${res.cost.firstYearMonthlyNtd.toLocaleString()} → 熟齡峰月 NT$${res.cost.peakSeniorMonthlyNtd.toLocaleString()}`;
   kShock.textContent = `NT$${res.cost.seniorTotalWithShockNtd.toLocaleString()}`;
   kShockSub.textContent = `含單次重大急診／手術衝擊 NT$${res.cost.acuteShockNtd.toLocaleString()}`;
-  kMonths.textContent = res.monthsToReady === 0 ? '立即可行' : `${res.monthsToReady} 個月`;
+  kMonths.textContent = res.monthsToReady === 0 ? '預備金無缺口' : `${res.monthsToReady} 個月`;
   kMonthsSub.textContent = res.emergencyGap > 0
     ? `急診缺口 NT$${res.emergencyGap.toLocaleString()}（月存 NT$${res.monthlySaveSuggestion.toLocaleString()}）`
-    : '急診醫療專款已 100% 備妥';
+    : '達到本示範的單次急診預備金目標，實際費用可能更高';
 
   renderChart(res.cost.yearlyCurve);
 
