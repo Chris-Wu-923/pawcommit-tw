@@ -1,0 +1,436 @@
+{
+ "train": 3052,
+ "test": 70,
+ "classes": 9,
+ "threshold": 0.45,
+ "model": {
+  "accuracy": 0.9,
+  "precision": 0.9062,
+  "recall": 0.9355,
+  "f1": 0.9206
+ },
+ "keyword": {
+  "accuracy": 0.5571,
+  "precision": 0.7368,
+  "recall": 0.6774,
+  "f1": 0.7059
+ },
+ "per_class": {
+  "move": {
+   "name": "搬家換住處",
+   "n": 7,
+   "model": {
+    "accuracy": 0.9571,
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1": 0.8235
+   },
+   "keyword": {
+    "accuracy": 0.9,
+    "precision": 0.5,
+    "recall": 0.5714,
+    "f1": 0.5333
+   }
+  },
+  "busy": {
+   "name": "工作變忙",
+   "n": 7,
+   "model": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "keyword": {
+    "accuracy": 0.9,
+    "precision": 0.5,
+    "recall": 0.1429,
+    "f1": 0.2222
+   }
+  },
+  "away": {
+   "name": "長期不在家",
+   "n": 7,
+   "model": {
+    "accuracy": 0.9714,
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571
+   },
+   "keyword": {
+    "accuracy": 0.9286,
+    "precision": 0.75,
+    "recall": 0.4286,
+    "f1": 0.5455
+   }
+  },
+  "money": {
+   "name": "收入減少或大筆支出",
+   "n": 7,
+   "model": {
+    "accuracy": 0.9857,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231
+   },
+   "keyword": {
+    "accuracy": 0.9714,
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333
+   }
+  },
+  "health": {
+   "name": "自己生病住院",
+   "n": 7,
+   "model": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "keyword": {
+    "accuracy": 0.9714,
+    "precision": 0.7778,
+    "recall": 1.0,
+    "f1": 0.875
+   }
+  },
+  "baby": {
+   "name": "迎接小孩",
+   "n": 6,
+   "model": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "keyword": {
+    "accuracy": 0.9857,
+    "precision": 1.0,
+    "recall": 0.8333,
+    "f1": 0.9091
+   }
+  },
+  "partner": {
+   "name": "同住人改變",
+   "n": 7,
+   "model": {
+    "accuracy": 0.9571,
+    "precision": 0.75,
+    "recall": 0.8571,
+    "f1": 0.8
+   },
+   "keyword": {
+    "accuracy": 0.9143,
+    "precision": 0.5556,
+    "recall": 0.7143,
+    "f1": 0.625
+   }
+  },
+  "elder": {
+   "name": "照顧長輩",
+   "n": 7,
+   "model": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "keyword": {
+    "accuracy": 0.9571,
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1": 0.8235
+   }
+  },
+  "allergy": {
+   "name": "家人過敏",
+   "n": 7,
+   "model": {
+    "accuracy": 0.9857,
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231
+   },
+   "keyword": {
+    "accuracy": 0.9714,
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333
+   }
+  }
+ },
+ "wins": [
+  {
+   "text": "想換一間有陽台的房子，也許明年",
+   "truth": [
+    "move"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "想回鄉下陪家人，離開現在的城市",
+   "truth": [
+    "move"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "我剛考上護理師，之後要輪三班",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "轉做餐飲業，晚上跟假日都在工作",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "明年開始念碩士在職專班，晚上跟週末都有課",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "被升為店長，待在店裡的時間會拉很長",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "公司人力縮編，一個人要做兩人份的事",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "想開始接外包，晚上都在趕稿",
+   "truth": [
+    "busy"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "大學畢業要先去服役",
+   "truth": [
+    "away"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "想去英國讀一年書",
+   "truth": [
+    "away"
+   ],
+   "keyword": [
+    "away",
+    "busy"
+   ]
+  },
+  {
+   "text": "工作常需要到中南部住幾天",
+   "truth": [
+    "away"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "要跟著劇組到外地拍片兩個月",
+   "truth": [
+    "away"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "家裡欠債，每個月要拿錢回去",
+   "truth": [
+    "money"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "正在做人工受孕",
+   "truth": [
+    "baby"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "可能幾年後當爸爸",
+   "truth": [
+    "baby"
+   ],
+   "keyword": [
+    "baby",
+    "elder"
+   ]
+  },
+  {
+   "text": "男友想搬來跟我住",
+   "truth": [
+    "partner"
+   ],
+   "keyword": [
+    "move",
+    "partner"
+   ]
+  },
+  {
+   "text": "室友下個月搬走",
+   "truth": [
+    "partner"
+   ],
+   "keyword": [
+    "move",
+    "partner"
+   ]
+  },
+  {
+   "text": "妹妹要上台北跟我擠一間",
+   "truth": [
+    "partner"
+   ],
+   "keyword": []
+  },
+  {
+   "text": "爸媽年紀大了想接他們一起住",
+   "truth": [
+    "elder"
+   ],
+   "keyword": [
+    "elder",
+    "partner"
+   ]
+  },
+  {
+   "text": "外公住院要輪流陪",
+   "truth": [
+    "elder"
+   ],
+   "keyword": [
+    "elder",
+    "health"
+   ]
+  },
+  {
+   "text": "公婆要搬過來幫忙，順便讓我們照顧",
+   "truth": [
+    "elder"
+   ],
+   "keyword": [
+    "elder",
+    "move"
+   ]
+  },
+  {
+   "text": "爸爸化療期間我要陪",
+   "truth": [
+    "elder"
+   ],
+   "keyword": [
+    "elder",
+    "health"
+   ]
+  },
+  {
+   "text": "媽媽摸到貓手就紅起來",
+   "truth": [
+    "allergy"
+   ],
+   "keyword": [
+    "elder"
+   ]
+  },
+  {
+   "text": "男友鼻炎很嚴重",
+   "truth": [
+    "allergy"
+   ],
+   "keyword": [
+    "allergy",
+    "partner"
+   ]
+  },
+  {
+   "text": "爸爸每次靠近貓就打噴嚏",
+   "truth": [
+    "allergy"
+   ],
+   "keyword": [
+    "allergy",
+    "elder"
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "text": "被分派到金門的分行，得在那邊找房子",
+   "truth": [
+    "move"
+   ],
+   "pred": [
+    "away",
+    "move"
+   ]
+  },
+  {
+   "text": "可能被調到上海分公司",
+   "truth": [
+    "away"
+   ],
+   "pred": [
+    "move"
+   ]
+  },
+  {
+   "text": "公司最近在縮編，我怕保不住工作",
+   "truth": [
+    "money"
+   ],
+   "pred": []
+  },
+  {
+   "text": "打算存錢辦婚禮，手頭會比較緊",
+   "truth": [
+    "money"
+   ],
+   "pred": [
+    "money",
+    "partner"
+   ]
+  },
+  {
+   "text": "想和大學同學一起租房子",
+   "truth": [
+    "partner"
+   ],
+   "pred": [
+    "move"
+   ]
+  },
+  {
+   "text": "室友說動物毛會讓她不舒服",
+   "truth": [
+    "allergy"
+   ],
+   "pred": [
+    "partner"
+   ]
+  },
+  {
+   "text": "不打算換工作",
+   "truth": [],
+   "pred": [
+    "move"
+   ]
+  }
+ ]
+}
